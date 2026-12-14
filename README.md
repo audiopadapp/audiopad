@@ -69,11 +69,24 @@ We welcome issues, feedback, and pull requests! Here is how to configure your lo
 
 ### Prerequisites
 Before building, ensure you have installed:
-* **CMake** (version 3.1 or higher)
+* **CMake** (version 3.16 or higher)
 * **Compiler**:
   * *Windows:* Visual Studio 2019/2022 (MSVC compiler with C++ desktop workload)
   * *Linux:* GCC or Clang (supporting C++17)
 * **WebView2 Runtime** (installed by default on Windows 10/11)
+* **Linux libraries:** GTK 3, WebKitGTK 4.0, libappindicator3, PipeWire, X11, and pkg-config.
+
+On Ubuntu/Debian, install the build dependencies with:
+```bash
+sudo apt-get install build-essential cmake pkg-config libgtk-3-dev libx11-dev \
+  libpipewire-0.3-dev libxi-dev libwebkit2gtk-4.0-dev libappindicator3-dev libpulse-dev
+```
+
+On Arch Linux, install the corresponding packages with:
+```bash
+sudo pacman -S base-devel cmake pkgconf gtk3 webkit2gtk libappindicator-gtk3 \
+  pipewire libx11 libxi libpulse
+```
 
 ### Building Locally
 
@@ -91,7 +104,7 @@ Before building, ensure you have installed:
    ```
 
 3. **Generate build configurations**:
-   Requires **CMake 3.1 or higher**. Create a build directory and configure the project:
+   Requires **CMake 3.16 or higher**. Create a build directory and configure the project:
    ```bash
    cmake -B build -DCMAKE_BUILD_TYPE=Debug
    ```

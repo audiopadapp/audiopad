@@ -169,6 +169,11 @@ LRESULT CALLBACK Tray::Tray::wndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM 
     switch (msg)
     {
     case WM_TRAY:
+        if (lParam == WM_LBUTTONDBLCLK)
+        {
+            trayList.at(hwnd).get().handleDoubleClick();
+            return 0;
+        }
         if (lParam == WM_RBUTTONUP)
         {
             POINT p;
