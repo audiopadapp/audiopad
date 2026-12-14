@@ -469,7 +469,8 @@ namespace Audiopad::Objects
             {
                 ma_uint32 bytesPerFrame = ma_get_bytes_per_frame(pDecoder->outputFormat, pDecoder->outputChannels);
                 ma_uint8 *pOutputBytes = reinterpret_cast<ma_uint8 *>(output);
-                memset(pOutputBytes + (readFrames * bytesPerFrame), 0, (frameCount - readFrames) * bytesPerFrame);
+                ma_silence_pcm_frames(pOutputBytes + (readFrames * bytesPerFrame), frameCount - readFrames,
+                                      pDecoder->outputFormat, pDecoder->outputChannels);
             }
         }
 

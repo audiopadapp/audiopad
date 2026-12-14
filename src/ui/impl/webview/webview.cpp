@@ -439,6 +439,13 @@ namespace Audiopad::Objects
                 tray->getEntries().at(1)->setText(translations.hide);
             }
         }));
+        tray->setDoubleClickCallback([this]() {
+            if (webview->isHidden())
+            {
+                webview->show();
+                tray->getEntries().at(1)->setText(translations.hide);
+            }
+        });
 
         auto settings = tray->addEntry(Tray::Submenu(translations.settings));
         settings->addEntries(Tray::SyncedToggle(translations.muteDuringPlayback, Globals::gSettings.muteDuringPlayback,

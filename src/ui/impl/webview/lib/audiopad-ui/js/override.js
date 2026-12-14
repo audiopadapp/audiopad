@@ -917,6 +917,8 @@ function handleVolumeMouseEnter(soundId, event) {
   const target = event ? event.currentTarget : null;
   if (target) {
     target.classList.add('is-hovered');
+    const parentDeckTile = target.closest('.deck-tile');
+    if (parentDeckTile) parentDeckTile.classList.add('has-open-popover');
     const parentSoundpad = target.closest('.soundpad-btn');
     if (parentSoundpad) parentSoundpad.classList.add('has-open-popover');
     const parentCard = target.closest('.sound-grid-card');
@@ -943,6 +945,10 @@ function handleVolumeMouseLeave(soundId, event) {
     
     if (target) {
       target.classList.remove('is-hovered');
+      const parentDeckTile = target.closest('.deck-tile');
+      if (parentDeckTile && state.activeVolumePopoverSoundId !== soundId) {
+        parentDeckTile.classList.remove('has-open-popover');
+      }
       const parentSoundpad = target.closest('.soundpad-btn');
       if (parentSoundpad && state.activeVolumePopoverSoundId !== soundId) {
         parentSoundpad.classList.remove('has-open-popover');
@@ -957,6 +963,9 @@ function handleVolumeMouseLeave(soundId, event) {
       }
     } else {
       document.querySelectorAll('.volume-popover-container.is-hovered').forEach(el => el.classList.remove('is-hovered'));
+      document.querySelectorAll('.deck-tile.has-open-popover').forEach(el => {
+        if (!el.querySelector('.volume-popover-container.open')) el.classList.remove('has-open-popover');
+      });
       document.querySelectorAll('.soundpad-btn.has-open-popover').forEach(el => {
         if (!el.querySelector('.volume-popover-container.open')) el.classList.remove('has-open-popover');
       });
@@ -1006,6 +1015,35 @@ function toggleVolumePopover(soundId, event) {
   state.activeVolumePopoverSoundId = (state.activeVolumePopoverSoundId === soundId) ? null : soundId;
   renderApp();
 }
+
+function positionActiveVolumePopover() {
+  const container = document.querySelector('.volume-popover-container.open');
+  if (!container) return;
+
+  const trigger = container.querySelector('.action-btn');
+  const dropdown = container.querySelector('.volume-dropdown');
+  if (!trigger || !dropdown) return;
+
+  const triggerRect = trigger.getBoundingClientRect();
+  const margin = 8;
+  const width = dropdown.offsetWidth;
+  const height = dropdown.offsetHeight;
+  const left = Math.max(margin, Math.min(triggerRect.right - width, window.innerWidth - width - margin));
+  let top = triggerRect.top - height - 6;
+
+  if (top < margin) {
+    top = triggerRect.bottom + 6;
+  }
+  top = Math.max(margin, Math.min(top, window.innerHeight - height - margin));
+  dropdown.style.left = `${left}px`;
+  dropdown.style.top = `${top}px`;
+
+  const parent = container.closest('.deck-tile, .sound-grid-card, .sound-row');
+  if (parent) parent.classList.add('has-open-popover');
+}
+
+window.addEventListener('resize', positionActiveVolumePopover);
+window.addEventListener('scroll', positionActiveVolumePopover, true);
 
 function toggleMasterVolumePopover(event) {
   if (event) event.stopPropagation();
@@ -1847,6 +1885,7 @@ function renderApp() {
       }
     }
   }
+  positionActiveVolumePopover();
 } catch (err) {
     console.error("Critical error in renderApp:", err);
     container.innerHTML = `

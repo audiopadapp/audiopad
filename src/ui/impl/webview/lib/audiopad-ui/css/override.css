@@ -1163,16 +1163,20 @@ html, body {
 
 .volume-dropdown {
   display: none;
-  position: absolute;
-  bottom: calc(100% + 6px);
-  right: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 200px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  box-sizing: border-box;
+  overflow-y: auto;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 10px;
   box-shadow: var(--shadow-lg);
-  z-index: 100;
+  z-index: 10000;
   flex-direction: column;
   gap: 8px;
 }
@@ -1180,6 +1184,17 @@ html, body {
 .volume-popover-container.open .volume-dropdown,
 .volume-dropdown.open {
   display: flex;
+}
+
+.deck-tile.has-open-popover,
+.sound-grid-card.has-open-popover {
+  overflow: visible;
+  z-index: 20;
+}
+
+.sound-row.has-open-popover {
+  position: relative;
+  z-index: 20;
 }
 
 .volume-dropdown-header {

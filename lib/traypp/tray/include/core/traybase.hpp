@@ -2,6 +2,7 @@
 #include "entry.hpp"
 #include "icon.hpp"
 
+#include <functional>
 #include <memory>
 #include <string>
 #include <type_traits>
@@ -15,6 +16,9 @@ namespace Tray
         Icon icon;
         std::string identifier;
         std::vector<std::shared_ptr<TrayEntry>> entries;
+        std::function<void()> doubleClickCallback;
+
+        void handleDoubleClick();
 
       public:
         BaseTray(std::string identifier, Icon icon);
@@ -38,5 +42,6 @@ namespace Tray
         virtual void exit() = 0;
         virtual void update() = 0;
         std::vector<std::shared_ptr<TrayEntry>> getEntries();
+        void setDoubleClickCallback(std::function<void()> callback);
     };
 } // namespace Tray
